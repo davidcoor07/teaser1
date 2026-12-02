@@ -76,7 +76,7 @@ async function fetchRoute() {
     const j = await r.json();
     if (j.code !== "Ok" || !j.routes || !j.routes.length) throw new Error("sin ruta");
     const rt = j.routes[0];
-    return { ll: rt.geometry.coordinates.map(([lo, la]) => [la, lo]), km: rt.distance / 1000, min: rt.duration / 60, src: "osrm" };
+    return { ll: rt.geometry.coordinates.map(([lo, la]) => [la, lo]), km: rt.distance / 1000, min: null, src: "osrm" };
   } finally { clearTimeout(t); }
 }
 
@@ -129,14 +129,12 @@ function readColors() {
   if (!map) return;
   if (lines.casing) { lines.casing.setStyle({ color: C.casing }); lines.todo.setStyle({ color: C.accent }); lines.done.setStyle({ color: C.done }); }
   if (accCircle) accCircle.setStyle({ color: C.accent, fillColor: C.accent });
-  const want = isDark() ? CFG.tiles.dark : CFG.tiles.light;
-  if (tiles._url !== want) tiles.setUrl(want);
 }
 
 /* ---------- Mapa ---------- */
 function initMap() {
   map = L.map("map", { zoomControl: false, attributionControl: true, zoomSnap: 0.25 });
-  tiles = L.tileLayer(isDark() ? CFG.tiles.dark : CFG.tiles.light, { attribution: CFG.tiles.attribution, maxZoom: CFG.tiles.maxZoom, subdomains: "abcd", detectRetina: false }).addTo(map);
+  tiles = L.tileLayer(CFG.tiles.url, { attribution: CFG.tiles.attribution, maxZoom: CFG.tiles.maxZoom, className: "tiles" }).addTo(map);
   readColors();
   lines.casing = L.polyline(R.ll, { color: C.casing, weight: 11, opacity: 1, interactive: false }).addTo(map);
   lines.todo = L.polyline(R.ll, { color: C.accent, weight: 6, opacity: 1, interactive: false }).addTo(map);

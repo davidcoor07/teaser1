@@ -1,6 +1,6 @@
 /* Service worker: guarda la app para abrirla rápido y sin cobertura.
    Las teselas del mapa y la ruta online no se guardan (lo prohíben las políticas de uso). */
-const CACHE = "rumbo-v1";
+const CACHE = "rumbo-v2";
 const SHELL = ["./", "index.html", "css/styles.css", "js/config.js", "js/app.js", "data/pois.json", "data/ruta-respaldo.json",
   "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png",
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",

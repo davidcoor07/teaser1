@@ -9,11 +9,13 @@ window.RUMBO_CONFIG = {
   routingUrl: "https://router.project-osrm.org/route/v1/driving/{lon1},{lat1};{lon2},{lat2}?overview=full&geometries=geojson",
   routingTimeoutMs: 7000,
 
-  // Teselas del mapa (claro y oscuro). CARTO es gratuito con límites y exige atribución.
+  // Teselas del mapa. Las de OpenStreetMap no necesitan clave, pero son para uso
+  // moderado (política: operations.osmfoundation.org/policies/tiles). En modo oscuro
+  // se oscurecen con un filtro CSS. Para mucho tráfico, usa un proveedor con clave
+  // (MapTiler, Stadia Maps...) y pon aquí su dirección.
   tiles: {
-    light: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-    dark:  "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     maxZoom: 19
   },
 

@@ -167,7 +167,8 @@ input[type=range]{width:100%;accent-color:var(--accent);margin:0;height:22px}
 .leaflet-control-attribution{font-size:10px;background:color-mix(in srgb,var(--surface) 85%,transparent)!important;color:var(--muted)!important}
 .leaflet-control-attribution a{color:var(--muted)!important}
 .leaflet-bottom.leaflet-right{bottom:calc(var(--player-h,84px) + 20px)}
-:root:not([data-theme="light"]) .tiles-dark{filter:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tiles{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.85) saturate(.6)}}
+:root[data-theme="dark"] .tiles{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.85) saturate(.6)}
 
 .poi-pin{width:28px;height:28px;border-radius:50%;background:var(--cc);color:#fff;display:grid;place-items:center;border:2.5px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .15s}
 .poi-pin.active{transform:scale(1.3);box-shadow:0 0 0 8px color-mix(in srgb,var(--cc) 22%,transparent)}

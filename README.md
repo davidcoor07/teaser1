@@ -83,11 +83,11 @@ Los textos actuales son un borrador. Conviene revisarlos, sobre todo los de leye
 
 | Pieza | Servicio actual | Antes de abrirla al público |
 |---|---|---|
-| Mapa | Teselas de CARTO (datos de OpenStreetMap) | Gratis con límites y atribución obligatoria. Para mucho tráfico: plan de CARTO, MapTiler, Stadia Maps o teselas propias. |
+| Mapa | Teselas de OpenStreetMap (sin clave) | Solo para uso moderado según su política. Para mucho tráfico: MapTiler, Stadia Maps (con clave gratuita) o teselas propias. Se cambia en `tiles.url` de `js/config.js`. |
 | Ruta | Servidor de demostración de OSRM | **No admite uso en producción.** Cambia `routingUrl` en `js/config.js` por OSRM propio, OpenRouteService o GraphHopper. Si el servicio falla, la app usa el trazado de respaldo. |
 | Librerías | Leaflet y qrcode-generator desde cdnjs | Sin límites prácticos. |
 
-La atribución «© OpenStreetMap © CARTO» debe seguir visible en el mapa.
+La atribución «© OpenStreetMap» debe seguir visible en el mapa.
 
 ## Próximos pasos posibles
 
